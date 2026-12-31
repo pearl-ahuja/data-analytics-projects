@@ -110,7 +110,7 @@ Result (up to 100 rows):
     return text, sql, result
 
 
-st.set_page_config(page_title="Chat with Olist Analysis Bot", page_icon="🛍️")
+st.set_page_config(page_title="Talk to Olist Insights Bot", page_icon="🛍️")
 st.title("🛍️ Ask me anything about Olist E-commerce Platform")
 st.markdown("#### All the questions about dataset, answered in plain English")
 st.caption("Explore sales, delivery and customer reviews. "
