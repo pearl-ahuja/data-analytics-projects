@@ -38,6 +38,11 @@ def build_database():
     schema = []
     for name, path in files.items():
         df = pd.read_csv(path) if path.suffix.lower() == ".csv" else pd.read_excel(path)
+        for col in df.columns:
+            values = df[col].dropna().astype(str)
+            if len(values) and values.head(20).str.match(r"\d{2}-\d{2}-\d{4}").all():
+                dates = pd.to_datetime(df[col], format="mixed", dayfirst=True, errors="coerce")
+                df[col] = dates.dt.strftime("%Y-%m-%d %H:%M:%S")
         df.to_sql(name, con, index=False, if_exists="replace")
         sample = df.head(2).astype(str).to_dict("records")
         schema.append(f"Table {name} ({len(df)} rows)\nColumns: {list(df.columns)}\nSample: {sample}")
