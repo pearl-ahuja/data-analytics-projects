@@ -114,7 +114,19 @@ st.set_page_config(page_title="Talk to Olist Insights Bot", page_icon="🛍️")
 st.title("🛍️ Ask me anything about Olist E-commerce Platform")
 st.markdown("#### All the questions about dataset, answered in plain English")
 st.caption("Explore sales, delivery and customer reviews. "
-           "AI answers can be biased, you may check the SQL shown with each one.")
+           "AI answers can be wrong, you may check the SQL shown with each one.")
+with st.sidebar:
+    st.header("📊 Project highlights")
+    st.metric("Total orders", "99,441")
+    st.metric("Item revenue", "R$ 13.59M")
+    st.markdown("**Tools:** Excel Power Query, MySQL, Power BI, Gemini")
+    st.link_button(
+        "View project on GitHub",
+        "https://github.com/pearl-ahuja/data-analytics-projects/tree/main/Olist%20Brazilian%20E-Commerce%20Project",
+    )
+    if st.button("Clear chat"):
+        st.session_state.chat = []
+        st.rerun()
 schema = build_database()
 st.session_state.setdefault("chat", [])
 
