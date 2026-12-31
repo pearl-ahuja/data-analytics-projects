@@ -2,6 +2,9 @@
 
 An end-to-end data analytics project exploring Brazilian e-commerce order data to understand sales performance, customer behavior, delivery efficiency, and customer satisfaction.
 
+## 💬 Chat with the data
+**[Try the Olist chatbot](https://olist-data-analysis-chatbot.streamlit.app)**: ask questions in plain English and see the SQL behind each answer.
+
 ## Dashboard Preview
 
 Explore the three-page Power BI dashboard covering sales performance, delivery operations, and customer ratings.
