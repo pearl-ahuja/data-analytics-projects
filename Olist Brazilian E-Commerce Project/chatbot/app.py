@@ -110,19 +110,21 @@ Result (up to 100 rows):
     return text, sql, result
 
 
-st.set_page_config(page_title="Ask the Olist Data", page_icon="🛒")
-st.title("🛒 Ask the Olist Data")
-st.caption("Ask about orders, revenue, delivery and reviews (Olist, Brazil). "
-           "AI answers can be wrong, so check the SQL shown with each one.")
+st.set_page_config(page_title="Chat with Olist Analysis Bot", page_icon="🛍️")
+st.title("🛍️ Ask me anything about Olist E-commerce Platform")
+st.markdown("#### All the questions about dataset, answered in plain English")
+st.caption("Explore sales, delivery and customer reviews. "
+           "AI answers can be biased, you may check the SQL shown with each one.")
 schema = build_database()
 st.session_state.setdefault("chat", [])
 
 for role, content in st.session_state.chat:
     st.chat_message(role).write(content.replace("$", "\\$"))
 
-examples = ["Which 5 product categories earn the most?",
-            "What percentage of orders were delivered late?",
-            "How did you clean the data?"]
+examples = ["🏆 Top 5 categories by revenue",
+            "🚚 How many orders arrived late?",
+            "⭐ Do late orders get worse reviews?",
+            "🧹 How was the data cleaned?"]
 picked = st.pills("Try one:", examples) if not st.session_state.chat else None
 question = st.chat_input("Ask a question", max_chars=300) or picked
 
