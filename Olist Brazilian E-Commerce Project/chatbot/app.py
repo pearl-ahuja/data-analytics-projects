@@ -18,7 +18,7 @@ def table_name(path):
 
 def find_files():
     """One file per table. Cleaned data wins over raw data."""
-    files = [p for p in PROJECT.rglob("*")
+    files = [p for p in (PROJECT / "data_cleaned").rglob("*")
              if p.suffix.lower() in (".csv", ".xlsx") and "geolocation" not in p.name.lower()]
     files.sort(key=lambda p: ("clean" not in str(p.relative_to(PROJECT)).lower(), str(p)))
     chosen = {}
